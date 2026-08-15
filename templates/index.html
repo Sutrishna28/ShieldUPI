@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shield UPI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">SHIELD UPI</div>
+          <div class="brand-tag">AI fraud protection</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/analyze">Analyze</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="landing-page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">FRAUD DETECTION & FINANCIAL CRIME PREVENTION</p>
+          <h1>Don't just detect fraud.<br />Understand it before you pay.</h1>
+          <p class="subtitle">
+            AI-powered transaction protection that detects suspicious UPI payments and explains the risk in simple language.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="/analyze">Analyze Transaction</a>
+            <button id="demoQuickStart" class="secondary-btn" type="button">Try Live Demo</button>
+          </div>
+          <div class="mini-trust">
+            <span>Explainable AI</span>
+            <span>Fraud detection</span>
+            <span>Actionable guidance</span>
+          </div>
+        </div>
+
+        <div class="mock-card">
+          <div class="mock-header">
+            <span>₹25,000</span>
+            <span class="pill critical">CRITICAL RISK</span>
+          </div>
+          <div class="mock-recipient">
+            <span class="arrow">→</span>
+            <span>Rahul Sharma</span>
+          </div>
+          <div class="shield-row">
+            <span>Shield Score</span>
+            <strong>94/100</strong>
+          </div>
+          <div class="risk-tags">
+            <span>New receiver</span>
+            <span>New device</span>
+            <span>Unusual amount</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

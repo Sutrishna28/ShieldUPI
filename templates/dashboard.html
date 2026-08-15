@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Shield UPI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">SHIELD UPI</div>
+          <div class="brand-tag">AI fraud protection</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/analyze">Analyze</a>
+        <a href="/dashboard" class="active">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="page-shell dashboard-page">
+      <section class="page-hero small">
+        <p class="eyebrow">SIMULATED SECURITY DASHBOARD</p>
+        <h2>Protected transactions overview</h2>
+      </section>
+
+      <section class="stats-grid" id="statsGrid"></section>
+
+      <section class="charts-grid">
+        <div class="panel chart-panel">
+          <h3>Risk distribution</h3>
+          <canvas id="riskDistributionChart"></canvas>
+        </div>
+        <div class="panel chart-panel">
+          <h3>Transactions over time</h3>
+          <canvas id="trendChart"></canvas>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="panel chart-panel">
+          <h3>Top risk factors</h3>
+          <canvas id="riskFactorsChart"></canvas>
+        </div>
+        <div class="panel chart-panel">
+          <h3>Risk trend</h3>
+          <canvas id="riskTrendChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

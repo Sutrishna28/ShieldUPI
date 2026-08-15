@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analyze Transaction | Shield UPI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">SHIELD UPI</div>
+          <div class="brand-tag">AI fraud protection</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/analyze" class="active">Analyze</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-hero small">
+        <p class="eyebrow">TRANSACTION ANALYZER</p>
+        <h2>Check whether a UPI payment looks risky before it goes out.</h2>
+      </section>
+
+      <section class="analysis-layout">
+        <div class="panel analyzer-panel">
+          <form id="transactionForm" class="transaction-form">
+            <div class="field-grid">
+              <label>
+                <span>Transaction Amount</span>
+                <input type="number" name="transaction_amount" value="25000" step="0.01" min="1" required />
+              </label>
+
+              <label>
+                <span>Transaction Hour</span>
+                <input type="number" name="transaction_hour" value="2" min="0" max="23" required />
+              </label>
+
+              <label>
+                <span>Receiver Account Age</span>
+                <input type="number" name="receiver_age_days" value="2" min="0" step="1" required />
+              </label>
+
+              <label>
+                <span>Previous Transactions With Receiver</span>
+                <input type="number" name="previous_transactions_with_receiver" value="0" min="0" step="1" required />
+              </label>
+
+              <label>
+                <span>Is New Receiver?</span>
+                <select name="is_new_receiver">
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Is New Device?</span>
+                <select name="is_new_device">
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Is New Location?</span>
+                <select name="is_new_location">
+                  <option value="1">Yes</option>
+                  <option value="0">No</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Transactions in Last 24 Hours</span>
+                <input type="number" name="transactions_last_24h" value="7" min="0" step="1" required />
+              </label>
+
+              <label>
+                <span>Average Transaction Amount</span>
+                <input type="number" name="average_transaction_amount" value="800" min="1" step="0.01" required />
+              </label>
+
+              <label>
+                <span>Failed Attempts</span>
+                <input type="number" name="failed_transaction_attempts" value="4" min="0" step="1" required />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">Analyze Transaction</button>
+            </div>
+          </form>
+
+          <div class="demo-buttons">
+            <p>DEMO TRANSACTIONS</p>
+            <div class="demo-scenarios">
+              <button class="demo-btn safe" data-demo="safe">SAFE DEMO</button>
+              <button class="demo-btn suspicious" data-demo="suspicious">SUSPICIOUS DEMO</button>
+              <button class="demo-btn fraud" data-demo="fraud">FRAUD DEMO</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel insights-panel">
+          <h3>Live risk summary</h3>
+          <div id="liveSummary" class="live-summary">
+            <p>Enter a transaction to evaluate the payment pattern.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

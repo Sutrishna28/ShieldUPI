@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.env
+.env.*
+node_modules/
+.DS_Store
+*.db
+*.sqlite3
+local secrets
+credentials
+API keys
+tokens

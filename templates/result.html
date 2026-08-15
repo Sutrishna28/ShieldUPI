@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Result | Shield UPI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">SHIELD UPI</div>
+          <div class="brand-tag">AI fraud protection</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/analyze">Analyze</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="page-shell result-page">
+      <section class="score-header panel">
+        <div class="score-gauge-block">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 120 120">
+              <circle class="gauge-bg" cx="60" cy="60" r="46"></circle>
+              <circle id="gaugeProgress" class="gauge-progress" cx="60" cy="60" r="46"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div id="scoreValue">0</div>
+              <small>/100</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-copy">
+          <p class="eyebrow">SHIELD SCORE</p>
+          <h2 id="riskScoreText">0/100</h2>
+          <p id="riskLevelLabel" class="risk-badge low">LOW</p>
+          <p id="recommendationText" class="recommendation-tag">SAFE TO PROCEED</p>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <div class="panel">
+          <h3>WHY WAS THIS FLAGGED?</h3>
+          <div id="riskFactorList" class="factor-list"></div>
+        </div>
+
+        <div class="panel comparison-card">
+          <h3>TRANSACTION COMPARISON</h3>
+          <div class="comparison-info">
+            <div>
+              <span>Your usual payment</span>
+              <strong id="usualPayment">₹0</strong>
+            </div>
+            <div>
+              <span>Current payment</span>
+              <strong id="currentPayment">₹0</strong>
+            </div>
+            <div>
+              <span>Difference</span>
+              <strong id="differenceValue">0x</strong>
+            </div>
+          </div>
+          <canvas id="comparisonChart"></canvas>
+        </div>
+      </section>
+
+      <section class="detail-grid">
+        <div class="panel explanation-card">
+          <h3>Why should you care?</h3>
+          <p id="simpleExplanation"></p>
+        </div>
+
+        <div class="panel recommendation-card">
+          <h3>RECOMMENDED ACTION</h3>
+          <p class="big-action" id="actionTitle">VERIFY BEFORE PAYING</p>
+          <div class="action-buttons">
+            <button class="primary-btn">Verify Receiver</button>
+            <button class="secondary-btn">Cancel Transaction</button>
+            <button class="ghost-btn">Continue Anyway</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel technical-panel">
+        <h3>Technical View</h3>
+        <div class="technical-grid">
+          <div>
+            <span>Fraud probability</span>
+            <strong id="fraudProbabilityValue">0%</strong>
+          </div>
+          <div>
+            <span>Shield Risk Score</span>
+            <strong id="shieldScoreValue">0/100</strong>
+          </div>
+          <div>
+            <span>Model used</span>
+            <strong id="modelUsedValue">-</strong>
+          </div>
+          <div>
+            <span>Top risk factors</span>
+            <strong id="topFactorsValue">-</strong>
+          </div>
+        </div>
+        <div id="technicalMetrics" class="technical-metrics"></div>
+      </section>
+
+      <section class="panel timeline-panel">
+        <h3>Transaction Timeline</h3>
+        <div class="timeline">
+          <div>Transaction Received</div>
+          <div class="arrow">↓</div>
+          <div>Behavior Analyzed</div>
+          <div class="arrow">↓</div>
+          <div>Risk Signals Detected</div>
+          <div class="arrow">↓</div>
+          <div>AI Prediction</div>
+          <div class="arrow">↓</div>
+          <div>Shield Score Generated</div>
+          <div class="arrow">↓</div>
+          <div>Recommended Action</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
