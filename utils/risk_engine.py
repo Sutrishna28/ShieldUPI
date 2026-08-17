@@ -1,62 +1,84 @@
 from __future__ import annotations
 
-import json
 from datetime import datetime
 from typing import Any
 
 import numpy as np
+import pandas as pd
 
 from utils.explanation import generate_simple_explanation, generate_technical_summary, risk_factor_cards
 from utils.feature_engineering import feature_row_from_payload
 
 
 def calculate_risk_score(transaction: dict[str, Any], fraud_probability: float) -> int:
-    score = float(fraud_probability) * 100.0
-
-    if transaction.get("is_new_receiver"):
-        score += 18
-    if transaction.get("is_new_device"):
-        score += 12
-    if transaction.get("is_new_location"):
-        score += 12
-    if transaction.get("unusual_time"):
-        score += 10
-    if int(transaction.get("failed_transaction_attempts", 0) or 0) >= 2:
-        score += 12
+    probability = max(0.0, min(1.0, float(fraud_probability)))
 
     amount = float(transaction.get("transaction_amount", 0) or 0)
     avg = float(transaction.get("average_transaction_amount", amount) or amount)
     ratio = amount / max(avg, 1.0)
-    if ratio > 3:
-        score += 18
-    elif ratio > 2:
-        score += 10
-    elif ratio > 1.5:
-        score += 6
+    amount_deviation = float(transaction.get("amount_deviation", 0.0) or 0.0)
 
     receiver_age = float(transaction.get("receiver_age_days", 30) or 30)
+    transactions_last_24h = int(transaction.get("transactions_last_24h", 0) or 0)
+    frequency = float(transaction.get("transaction_frequency", max(0.5, transactions_last_24h / 24.0 + 0.5)) or 0.5)
+    failed_attempts = int(transaction.get("failed_transaction_attempts", 0) or 0)
+
+    amount_risk = min(1.0, max(0.0, ratio - 1.0) / 8.0)
+    amount_risk = max(amount_risk, min(1.0, amount_deviation / 4.0))
+
+    receiver_risk = 1.0 if transaction.get("is_new_receiver") else 0.0
     if receiver_age < 7:
-        score += 14
+        receiver_risk = max(receiver_risk, 0.9)
     elif receiver_age < 30:
-        score += 8
+        receiver_risk = max(receiver_risk, 0.6)
 
-    if int(transaction.get("transactions_last_24h", 0) or 0) >= 8:
-        score += 10
+    device_risk = 0.0
+    if transaction.get("is_new_device"):
+        device_risk = 1.0
+    if transaction.get("is_new_location"):
+        device_risk = max(device_risk, 1.0)
+    if transaction.get("unusual_time"):
+        device_risk = max(device_risk, 0.7)
 
-    score += min(15, float(transaction.get("amount_deviation", 0.0) or 0.0) * 20)
-    if transaction.get("is_new_receiver") and transaction.get("is_new_device"):
-        score += 8
+    frequency_risk = 0.0
+    if transactions_last_24h >= 8:
+        frequency_risk = 1.0
+    elif transactions_last_24h >= 5:
+        frequency_risk = 0.8
+    elif transactions_last_24h >= 3:
+        frequency_risk = 0.5
+    if frequency >= 3.0:
+        frequency_risk = max(frequency_risk, 0.8)
+    elif frequency >= 2.0:
+        frequency_risk = max(frequency_risk, 0.5)
 
-    score = max(0, min(100, int(round(score))))
-    return score
+    failed_risk = 0.0
+    if failed_attempts >= 4:
+        failed_risk = 1.0
+    elif failed_attempts >= 2:
+        failed_risk = 0.7
+    elif failed_attempts == 1:
+        failed_risk = 0.3
+
+    signal_mean = (
+        amount_risk
+        + receiver_risk
+        + device_risk
+        + frequency_risk
+        + failed_risk
+    ) / 5.0
+
+    weighted_score = 0.35 * probability + 0.65 * signal_mean
+    final_score = max(0.0, min(1.0, weighted_score)) * 100.0
+    return int(round(final_score))
 
 
 def get_risk_level(score: int) -> str:
     if score < 30:
         return "LOW"
-    if score < 60:
+    if score < 55:
         return "MEDIUM"
-    if score < 80:
+    if score < 90:
         return "HIGH"
     return "CRITICAL"
 
@@ -98,7 +120,7 @@ def model_predict(transaction: dict[str, Any], model: Any | None = None) -> tupl
 
     feature_row = feature_row_from_payload(transaction)
     ordered_features = [feature_row.get(column, 0) for column in feature_columns]
-    feature_frame = np.array([ordered_features], dtype=float)
+    feature_frame = pd.DataFrame([ordered_features], columns=feature_columns)
     probability = estimator.predict_proba(feature_frame)[0, 1]
     model_name = model_payload.get("model_name", "Random Forest")
     return float(probability), model_name

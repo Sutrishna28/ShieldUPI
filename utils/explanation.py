@@ -53,11 +53,20 @@ def risk_factor_cards(transaction: dict[str, Any]) -> list[dict[str, str]]:
             "context": "The transaction came from an unusual place for you.",
         })
 
-    if int(transaction.get("failed_transaction_attempts", 0) or 0) >= 2:
+    failed_attempts = int(transaction.get("failed_transaction_attempts", 0) or 0)
+    if failed_attempts >= 2:
         cards.append({
             "title": "FAILED ATTEMPTS",
-            "detail": f"{int(transaction.get('failed_transaction_attempts', 0))} failed retries",
+            "detail": f"{failed_attempts} failed retries",
             "context": "Multiple failed attempts increase the risk signal.",
+        })
+
+    frequency = float(transaction.get("transaction_frequency", 0.0) or 0.0)
+    if frequency >= 3.0:
+        cards.append({
+            "title": "HIGH FREQUENCY",
+            "detail": f"{frequency:.1f}x recent activity",
+            "context": "This payment is happening in a burst of unusually frequent transactions.",
         })
 
     if not cards:
@@ -71,7 +80,7 @@ def risk_factor_cards(transaction: dict[str, Any]) -> list[dict[str, str]]:
 
 
 def generate_simple_explanation(transaction: dict[str, Any]) -> str:
-    reasons = []
+    reasons: list[str] = []
     if transaction.get("is_new_receiver"):
         reasons.append("you have never paid this person before")
     if float(transaction.get("transaction_amount", 0) or 0) > 0 and float(transaction.get("average_transaction_amount", 0) or 0):
@@ -86,19 +95,22 @@ def generate_simple_explanation(transaction: dict[str, Any]) -> str:
         reasons.append("the transaction happened at an unusual time")
     if float(transaction.get("receiver_age_days", 0) or 0) < 7:
         reasons.append("the receiver account appears newly created")
+    if int(transaction.get("failed_transaction_attempts", 0) or 0) >= 2:
+        reasons.append("multiple failed attempts suggest unusual behavior")
 
     if not reasons:
         return "This payment looks consistent with your normal activity and does not show major risk signals."
 
-    joined = ", ".join(reasons[:-1])
-    if len(reasons) > 1:
-        joined = joined + ", and " + reasons[-1]
+    strongest = reasons[:3]
+    joined = ", ".join(strongest[:-1])
+    if len(strongest) > 1:
+        joined = joined + ", and " + strongest[-1]
     else:
-        joined = reasons[0]
+        joined = strongest[0]
 
     return (
-        "This payment looks different from your normal activity. "
-        f"The main risk signals are {joined}. Recommended action: verify the receiver before paying."
+        "This payment looks significantly different from your normal activity. "
+        f"The strongest signals are {joined}. Recommended action: verify the receiver before paying."
     )
 
 

@@ -34,65 +34,83 @@
       <section class="analysis-layout">
         <div class="panel analyzer-panel">
           <form id="transactionForm" class="transaction-form">
-            <div class="field-grid">
-              <label>
-                <span>Transaction Amount</span>
-                <input type="number" name="transaction_amount" value="25000" step="0.01" min="1" required />
-              </label>
+            <div class="field-group">
+              <h3>Transaction</h3>
+              <div class="field-grid">
+                <label>
+                  <span>Amount</span>
+                  <input type="number" name="transaction_amount" value="25000" step="0.01" min="1" required />
+                </label>
 
-              <label>
-                <span>Transaction Hour</span>
-                <input type="number" name="transaction_hour" value="2" min="0" max="23" required />
-              </label>
+                <label>
+                  <span>Transaction time</span>
+                  <input type="number" name="transaction_hour" value="2" min="0" max="23" required />
+                </label>
+              </div>
+            </div>
 
-              <label>
-                <span>Receiver Account Age</span>
-                <input type="number" name="receiver_age_days" value="2" min="0" step="1" required />
-              </label>
+            <div class="field-group">
+              <h3>Receiver</h3>
+              <div class="field-grid">
+                <label>
+                  <span>Receiver account age (days)</span>
+                  <input type="number" name="receiver_age_days" value="2" min="0" step="1" required />
+                </label>
 
-              <label>
-                <span>Previous Transactions With Receiver</span>
-                <input type="number" name="previous_transactions_with_receiver" value="0" min="0" step="1" required />
-              </label>
+                <label>
+                  <span>Previous transactions with receiver</span>
+                  <input type="number" name="previous_transactions_with_receiver" value="0" min="0" step="1" required />
+                </label>
 
-              <label>
-                <span>Is New Receiver?</span>
-                <select name="is_new_receiver">
-                  <option value="1">Yes</option>
-                  <option value="0">No</option>
-                </select>
-              </label>
+                <label>
+                  <span>New receiver</span>
+                  <select name="is_new_receiver">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+                </label>
+              </div>
+            </div>
 
-              <label>
-                <span>Is New Device?</span>
-                <select name="is_new_device">
-                  <option value="1">Yes</option>
-                  <option value="0">No</option>
-                </select>
-              </label>
+            <div class="field-group">
+              <h3>Device &amp; location</h3>
+              <div class="field-grid">
+                <label>
+                  <span>New device</span>
+                  <select name="is_new_device">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+                </label>
 
-              <label>
-                <span>Is New Location?</span>
-                <select name="is_new_location">
-                  <option value="1">Yes</option>
-                  <option value="0">No</option>
-                </select>
-              </label>
+                <label>
+                  <span>New location</span>
+                  <select name="is_new_location">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+                </label>
+              </div>
+            </div>
 
-              <label>
-                <span>Transactions in Last 24 Hours</span>
-                <input type="number" name="transactions_last_24h" value="7" min="0" step="1" required />
-              </label>
+            <div class="field-group">
+              <h3>Behavior</h3>
+              <div class="field-grid">
+                <label>
+                  <span>Transactions in last 24 hours</span>
+                  <input type="number" name="transactions_last_24h" value="7" min="0" step="1" required />
+                </label>
 
-              <label>
-                <span>Average Transaction Amount</span>
-                <input type="number" name="average_transaction_amount" value="800" min="1" step="0.01" required />
-              </label>
+                <label>
+                  <span>Average transaction amount</span>
+                  <input type="number" name="average_transaction_amount" value="800" min="1" step="0.01" required />
+                </label>
 
-              <label>
-                <span>Failed Attempts</span>
-                <input type="number" name="failed_transaction_attempts" value="4" min="0" step="1" required />
-              </label>
+                <label>
+                  <span>Failed attempts</span>
+                  <input type="number" name="failed_transaction_attempts" value="4" min="0" step="1" required />
+                </label>
+              </div>
             </div>
 
             <div class="form-actions">
@@ -103,9 +121,9 @@
           <div class="demo-buttons">
             <p>DEMO TRANSACTIONS</p>
             <div class="demo-scenarios">
-              <button class="demo-btn safe" data-demo="safe">SAFE DEMO</button>
-              <button class="demo-btn suspicious" data-demo="suspicious">SUSPICIOUS DEMO</button>
-              <button class="demo-btn fraud" data-demo="fraud">FRAUD DEMO</button>
+              <button class="demo-btn safe" data-demo="safe">🟢 SAFE PAYMENT</button>
+              <button class="demo-btn suspicious" data-demo="suspicious">🟡 SUSPICIOUS PAYMENT</button>
+              <button class="demo-btn fraud" data-demo="fraud">🔴 HIGH-RISK PAYMENT</button>
             </div>
           </div>
         </div>

@@ -31,6 +31,14 @@
         <div class="score-gauge-block">
           <div class="gauge-wrap">
             <svg class="gauge-svg" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="#44d7a8" />
+                  <stop offset="40%" stop-color="#f7d26d" />
+                  <stop offset="75%" stop-color="#ffb866" />
+                  <stop offset="100%" stop-color="#ff5d73" />
+                </linearGradient>
+              </defs>
               <circle class="gauge-bg" cx="60" cy="60" r="46"></circle>
               <circle id="gaugeProgress" class="gauge-progress" cx="60" cy="60" r="46"></circle>
             </svg>
@@ -44,14 +52,14 @@
         <div class="score-copy">
           <p class="eyebrow">SHIELD SCORE</p>
           <h2 id="riskScoreText">0/100</h2>
-          <p id="riskLevelLabel" class="risk-badge low">LOW</p>
+          <p id="riskLevelLabel" class="risk-badge LOW">LOW</p>
           <p id="recommendationText" class="recommendation-tag">SAFE TO PROCEED</p>
         </div>
       </section>
 
       <section class="info-grid">
         <div class="panel">
-          <h3>WHY WAS THIS FLAGGED?</h3>
+          <h3>WHY WE FLAGGED THIS</h3>
           <div id="riskFactorList" class="factor-list"></div>
         </div>
 
@@ -77,7 +85,7 @@
 
       <section class="detail-grid">
         <div class="panel explanation-card">
-          <h3>Why should you care?</h3>
+          <h3>Explain it simply</h3>
           <p id="simpleExplanation"></p>
         </div>
 
@@ -85,10 +93,11 @@
           <h3>RECOMMENDED ACTION</h3>
           <p class="big-action" id="actionTitle">VERIFY BEFORE PAYING</p>
           <div class="action-buttons">
-            <button class="primary-btn">Verify Receiver</button>
-            <button class="secondary-btn">Cancel Transaction</button>
-            <button class="ghost-btn">Continue Anyway</button>
+            <button class="action-btn verify" type="button">VERIFY RECEIVER</button>
+            <button class="action-btn cancel" type="button">CANCEL PAYMENT</button>
+            <button class="action-btn continue" type="button">CONTINUE ANYWAY</button>
           </div>
+          <div id="actionFeedback" class="feedback-message" aria-live="polite"></div>
         </div>
       </section>
 
