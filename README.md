@@ -1,128 +1,92 @@
-# Shield UPI
+# 🛡️ Shield UPI
 
-Shield UPI is a hackathon prototype for explainable UPI fraud detection. It combines a machine learning fraud model with clear, human-friendly explanations and recommended actions so users can understand why a payment looks risky before they proceed.
+### Detect the risk. Understand the reason. Make a safer decision.
 
-> Shield UPI is a hackathon prototype using public/synthetic transaction data. It does not connect to real UPI accounts or process real payments.
+Shield UPI is an explainable UPI fraud detection hackathon prototype. It combines machine learning-based fraud detection with human-friendly explanations and recommended actions.
 
-## Problem
+Instead of simply saying that a payment is risky, Shield UPI explains **why the transaction looks suspicious** and helps the user decide what to do next.
 
-People often ignore fraud alerts because most systems only say a payment is risky without explaining why. In high-pressure payment moments, unclear warnings create confusion and reduce trust.
+> ⚠️ **Prototype Notice:** Shield UPI uses synthetic transaction data for demonstration. It does not connect to real UPI accounts, banks, or payment networks and does not process real payments.
 
-## Solution
+---
 
-Shield UPI detects suspicious transactions and explains the risk in simple language. It turns a black-box alert into an understandable decision with a recommended next action.
+## 🎯 Problem
 
-## Key Innovation
+Fraud alerts often tell users that a transaction is risky without clearly explaining why.
 
-Detection + Explanation + Action.
+During a payment, users may not know whether the warning is caused by:
 
-## Features
+- An unusually large amount
+- A new receiver
+- A new device
+- A new location
+- An unusual transaction time
+- Multiple failed attempts
+- Unusual transaction activity
 
-- AI fraud probability based on transaction behavior
-- Shied risk scoring from 0 to 100
-- Simple-language explanations for users
-- Technical explanation mode for deeper analysis
-- Demo safe, suspicious, and critical transaction scenarios
-- SQLite transaction logging
-- Dashboard with simulated transaction analytics
-- Realistic synthetic UPI fraud dataset and model training pipeline
+A warning without context can create confusion and reduce trust.
 
-## Architecture
+---
 
-Frontend
-↓
-Flask API
-↓
-Risk Engine
-↓
-ML Model
-↓
-SQLite
+## 💡 Solution
 
-## Machine Learning
+Shield UPI transforms a generic fraud alert into an understandable decision.
 
-The prototype uses a synthetic UPI transaction dataset with a minority fraud class. It trains and compares Logistic Regression and Random Forest models, then selects the stronger model for deployment based on fraud-focused metrics.
+### Detection → Explanation → Action
 
-## Dataset
+**1. Detect**
 
-The dataset is synthetic and created for prototype testing. It is intended to simulate realistic UPI payment behavior such as unusual amounts, new receivers, new devices, unusual timing, repeated failures, and account age patterns. It is not a real-world production dataset and should not be treated as actual fraud statistics.
+The machine learning model analyzes transaction behavior and estimates fraud probability.
 
-## Model Evaluation
+**2. Explain**
 
-The training pipeline evaluates each model using precision, recall, F1-score, ROC-AUC, and confusion matrix values. The selected model is saved to the `model` folder and used by the Flask app at runtime.
+Shield UPI identifies important risk signals and translates them into simple language.
 
-## Installation
+**3. Act**
 
-```bash
-pip install -r requirements.txt
-```
+The system recommends an appropriate next step such as verifying the receiver, cancelling the payment, or continuing with confirmation.
 
-## Running
+---
 
-```bash
-python app.py
-```
+## 🚀 Key Features
 
-Then open the app in the browser at http://127.0.0.1:5000.
+- 🤖 ML-based fraud probability
+- 🛡️ Shield Risk Score from 0–100
+- 🔍 Explainable risk factors
+- 💬 Simple-language fraud explanations
+- 📊 Transaction amount comparison
+- ⚡ Recommended actions
+- 🔬 Technical View for deeper analysis
+- 📈 Transaction analytics dashboard
+- 🧪 Safe, suspicious, and high-risk demo scenarios
+- 💾 SQLite transaction logging
+- 🧪 Automated application tests
 
-## Demo
+---
 
-The app includes three demo modes:
+## 🔴 Example: High-Risk Transaction
 
-- Safe Demo: low-risk transaction that looks normal
-- Suspicious Demo: medium-risk transaction with some unusual indicators
-- Fraud Demo: critical-risk transaction with several warning signals
+Imagine a user is about to send:
 
-## Limitations
+| Signal | Value |
+|---|---:|
+| Transaction Amount | ₹25,000 |
+| Usual Transaction | ₹800 |
+| Receiver | New |
+| Receiver Account Age | 2 days |
+| Device | New |
+| Location | New |
+| Transaction Time | 2 AM |
+| Failed Attempts | 4 |
 
-- This is a prototype and not production-grade banking security
-- The dataset is synthetic, not sourced from real UPI payment data
-- It does not connect to a real payment network
-- Detection should be treated as decision support rather than a guarantee
+Shield UPI can identify this as a high-risk transaction and explain the signals contributing to the decision.
 
-## Future Scope
-
-- Real-time payment integration
-- Stronger anomaly detection
-- Federated learning
-- Graph-based fraud detection
-- Device intelligence
-- Multilingual alerts
-- Financial institution integration
-
-## Project Structure
+The user sees:
 
 ```text
-shield-upi/
-├── app.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── data/
-│   ├── raw/
-│   └── processed/
-├── model/
-│   ├── train_model.py
-│   ├── fraud_model.pkl
-│   └── model_metrics.json
-├── database/
-│   └── database.py
-├── utils/
-│   ├── feature_engineering.py
-│   ├── risk_engine.py
-│   └── explanation.py
-├── templates/
-│   ├── index.html
-│   ├── analyze.html
-│   ├── result.html
-│   └── dashboard.html
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   └── app.js
-│   └── assets/
-├── tests/
-│   └── test_app.py
-└── database.db
-```
+SHIELD SCORE
+95 / 100
+
+CRITICAL
+
+VERIFY BEFORE PAYING
